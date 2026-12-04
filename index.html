@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voz a texto · transcripción privada en tu navegador</title>
+  <meta name="description" content="Transcribe audios y vídeos a texto y subtítulos con Whisper, directamente en tu navegador. Sin servidores: el audio no sale de tu ordenador.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a36'/%3E%3Cpath d='M6 16h2M10 11v10M14 7v18M18 10v12M22 13v6M26 15v2' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="wrap hero">
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>Voz a texto</h1>
+    <p class="lead">Transcribe audios y vídeos a texto y subtítulos con <b>Whisper</b>, dentro de tu navegador. <b>El audio nunca sale de tu ordenador.</b></p>
+    <ul class="badges">
+      <li>🔒 100 % local</li>
+      <li id="device-badge">Comprobando aceleración…</li>
+      <li>Español, inglés, gallego, catalán…</li>
+    </ul>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="t-audio">
+      <h2 id="t-audio"><span class="step">1</span> Elige el audio</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="audio/*,video/*" hidden>
+        <span class="drop-title">Arrastra aquí un audio o vídeo</span>
+        <span class="drop-sub">o haz clic para elegirlo · MP3, WAV, M4A, OGG, MP4, WEBM…</span>
+      </label>
+      <div class="row">
+        <button type="button" class="btn" id="record">🎙 Grabar con el micrófono</button>
+        <button type="button" class="btn" id="sample">▶ Probar con un audio de ejemplo</button>
+      </div>
+      <div class="loaded" id="loaded" hidden>
+        <div class="loaded-info"><b id="audio-name"></b><span id="audio-meta"></span></div>
+        <audio id="player" controls preload="metadata"></audio>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-opts">
+      <h2 id="t-opts"><span class="step">2</span> Ajusta y transcribe</h2>
+      <div class="opts">
+        <label class="field">Modelo
+          <select id="model">
+            <option value="onnx-community/whisper-tiny">Rápido · tiny (descarga de 40 MB)</option>
+            <option value="onnx-community/whisper-base" selected>Equilibrado · base (75 MB)</option>
+            <option value="onnx-community/whisper-small">Preciso · small (240 MB)</option>
+          </select>
+        </label>
+        <label class="field">Idioma del audio
+          <select id="language">
+            <option value="spanish" selected>Español</option>
+            <option value="auto">Detectar automáticamente</option>
+            <option value="english">Inglés</option>
+            <option value="galician">Gallego</option>
+            <option value="catalan">Catalán</option>
+            <option value="basque">Euskera</option>
+            <option value="portuguese">Portugués</option>
+            <option value="french">Francés</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" class="btn primary big" id="go" disabled>Transcribir</button>
+      <p class="hint">El modelo se descarga solo la primera vez y queda guardado en el navegador.</p>
+
+      <div class="progress" id="progress" hidden>
+        <div class="progress-label"><span id="progress-text"></span><span id="progress-pct"></span></div>
+        <div class="bar"><div class="bar-fill" id="bar"></div></div>
+        <p class="stats" id="stats"></p>
+      </div>
+      <p class="warn" id="warn" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="t-result" id="result-card" hidden>
+      <div class="result-head">
+        <h2 id="t-result"><span class="step">3</span> Transcripción</h2>
+        <div class="row tight">
+          <button type="button" class="btn small" id="copy">Copiar texto</button>
+          <button type="button" class="btn small" data-export="txt">.txt</button>
+          <button type="button" class="btn small" data-export="srt">.srt</button>
+          <button type="button" class="btn small" data-export="vtt">.vtt</button>
+        </div>
+      </div>
+      <p class="hint">Haz clic en una marca de tiempo para escuchar ese momento. Puedes corregir el texto antes de exportarlo.</p>
+      <ol class="segments" id="segments"></ol>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Funciona con <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> y los modelos Whisper de OpenAI en formato ONNX. Con WebGPU usa la tarjeta gráfica; si no, WebAssembly en la CPU.</p>
+    <p><a href="https://github.com/RaulAOA/voz-a-texto">Código en GitHub</a></p>
+  </footer>
+</body>
+</html>

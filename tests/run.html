@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Tests · Voz a texto</title>
+<style>body{font:15px/1.5 system-ui;margin:24px} .ok{color:#1f8a4c} .ko{color:#c0392b} pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Tests</h1>
+<pre id="out">Ejecutando…</pre>
+<script type="module">
+  import { runAll } from "./tests.js";
+  const results = runAll();
+  const failed = results.filter((r) => !r.ok);
+  document.getElementById("out").innerHTML = results
+    .map((r) => `<span class="${r.ok ? "ok" : "ko"}">${r.ok ? "✓" : "✗"} ${r.name}${r.ok ? "" : " — " + r.error}</span>`)
+    .join("\n") + `\n\n<b id="summary">${results.length - failed.length} correctos, ${failed.length} fallidos</b>`;
+</script>
+</body>
+</html>

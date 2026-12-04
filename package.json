@@ -1,0 +1,11 @@
+{
+  "name": "voz-a-texto",
+  "private": true,
+  "type": "module",
+  "description": "Transcripción de audio a texto y subtítulos con Whisper en el navegador.",
+  "scripts": {
+    "test": "node tests/run-node.mjs",
+    "start": "python -m http.server 8000"
+  },
+  "license": "MIT"
+}
